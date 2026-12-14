@@ -33,6 +33,19 @@ scripts/deploy-pages.sh            # publishes the current index.html from main
 
 The script builds the branch in a temporary worktree and pushes it. It replaces the root `index.html` and adds/updates `v/<VERSION>/index.html` and the list at `v/index.html`; earlier `v/…` folders are kept. Deploying again with the same `VERSION` overwrites that version's copy (fine for fixes that don't change results; otherwise bump `VERSION`). In the repository settings, GitHub Pages must be set to *Deploy from a branch → gh-pages / (root)* (once). The site is https://jonasprobst.github.io/rel-breathanalyser/.
 
+## Branches and pull requests
+
+GitHub flow: `main` is the only long-lived branch and is always releasable. There is no `develop` branch (see `decisions.md`).
+
+1. One issue → one short-lived branch from `main` (`feat/…`, `fix/…`, `docs/…`).
+2. Pull request to `main` with `Closes #N` in the description. The same applies to AI agents.
+3. The *Test* workflow (`.github/workflows/test.yml`) runs `tests/core.test.js` on every PR.
+4. Squash-merge. The branch is deleted automatically.
+
+`main` is protected by a ruleset (*Settings → Rules*): PR required, check `test` must pass, no force-push or deletion. It applies to admins too.
+
+Merging does **not** change the site; only `deploy-pages.sh` / `release.sh` do. But the app's *help* link opens the README on `main`, so release soon after merging a change that alters behaviour or the README. Otherwise the help describes something the live app doesn't do yet. Docs-only changes can be merged any time: no `VERSION` bump, no deploy.
+
 ## Release a version
 
 1. Bump `const VERSION` in `index.html` (semver: patch = fixes, minor = features, major = results change in a way that breaks comparison with earlier results), update README and `decisions.md`, merge to `main`.
@@ -55,13 +68,10 @@ Versions before 1.2.0 were not tagged. To add 1.1.0 afterwards: `git tag -a v1.1
 - Keep the README for researchers: short, by importance, tables over prose. Technical details go here in `docs/`.
 - Record notable decisions or removals in `decisions.md`.
 
-## Backlog / ideas
+## Backlog
 
-Not requested yet; ask before building.
+All bugs, feature requests and ideas are tracked in [GitHub Issues](https://github.com/jonasprobst/rel-breathanalyser/issues), not in these docs.
 
-- **Phase import** from the researchers' Excel/CSV protocol sheets (clock times; recording start time may be in the file name, e.g. `260831_094634` = 2026-08-31 09:46:34).
-- **Invert signal** checkbox for sensors where breaths are dips.
-- Presets for faster breathing (foals, exercise, small animals).
-- Undo for manual edits.
-- Inter-rater comparison: load two session files and report agreement.
-- Optional amplitude per breath (relative depth) in the breaths CSV.
+- `bug` / `enhancement` with issue type *Bug* / *Feature*.
+- `idea`: not requested yet. Ask before building.
+- Each issue ends with a *Priority* section (High / Low).
