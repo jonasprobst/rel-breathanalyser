@@ -81,6 +81,17 @@ Exports and releases:
 - **Versioned releases**: tag `v<VERSION>`, GitHub Release with the HTML attached, permanent site copy under `v/<VERSION>/`, so a study can go back to the version it was analysed with.
 - **Offline download link** in the footer (website only). It re-fetches the page itself on click: the one accepted network request (no data sent).
 
+## GitHub flow, backlog in Issues (2026-12-14)
+
+Considered git flow with a `develop` branch and decided against it. It is built for software with scheduled releases and several supported versions. Here:
+- merging to `main` doesn't change the site (deploys are manual);
+- tags and the `v/<VERSION>/` copies already keep every released version available;
+- there is one maintainer, and AI agents work best on small, short-lived branches.
+
+So: `main` + one short-lived branch and PR per issue, a required test check, and `main` protected for everyone. Details in `development.md`.
+
+The backlog (bugs, features, ideas) moved from `development.md` to GitHub Issues, so there is one place to track it. The label `idea` keeps the old "not requested yet; ask before building" meaning.
+
 ## Name
 
 Started as "Breath counter", renamed to **Breathanalyser**. Storage keys still use the `breathcounter:` prefix for compatibility.

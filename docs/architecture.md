@@ -13,7 +13,7 @@ docs/
   architecture.md          this file
   algorithm.md             signal processing and breath detection
   decisions.md             why things are the way they are (and what was removed)
-  development.md           run, test, deploy, backlog
+  development.md           run, test, deploy, conventions (backlog: GitHub Issues)
   screenshot.png, detail.png  README images (how to regenerate: development.md)
 tests/
   core.test.js             Node test of the processing core on a synthetic recording
@@ -23,6 +23,7 @@ scripts/
   release.sh               tags v<VERSION>, pushes the tag, runs deploy-pages.sh
 .github/workflows/
   release.yml              on a v* tag: checks VERSION, runs the test, creates the GitHub Release
+  test.yml                 on every PR and push to main: runs the test (required check for main)
 ```
 
 ## Inside `index.html`

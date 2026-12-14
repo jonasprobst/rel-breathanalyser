@@ -46,9 +46,11 @@ Only intervals between two breaths that are **both** inside the phase are used.
 
 Recording `260831_094634_000.wav` (horse, standing, 27:50 min; not in the repository): **452 breaths**, 16.2/min overall, 58 unclear, with default settings. A Python prototype (SciPy `butter(2,[.05,1])` + `find_peaks`) gave 453. Rates in quiet stretches were 10–18/min, in line with resting reference values for adult horses (about 8–16, up to 24/min).
 
-## Known limitations / ideas
+## Known limitations
 
-- No movement detection. A slope-based detector (`|dz/dt| > k · median`) was tried and removed because it hardly flagged anything on real data (see `decisions.md`). Proper movement detection needs a second sensor (accelerometer/video).
-- `minGap` and `lp` cap the rate at ~50–60/min. Fine for resting adults, not for exercise or foals.
+Improvements are tracked in [GitHub Issues](https://github.com/jonasprobst/rel-breathanalyser/issues).
+
+- No movement detection. A slope-based detector (`|dz/dt| > k · median`) was tried and removed because it hardly flagged anything on real data (see `decisions.md`). Proper movement detection needs a second sensor (accelerometer/video), or a human listening to the stethoscope audio ([#6](https://github.com/jonasprobst/rel-breathanalyser/issues/6)).
+- `minGap` and `lp` cap the rate at ~50–60/min. Fine for resting adults, not for exercise or foals ([#9](https://github.com/jonasprobst/rel-breathanalyser/issues/9)).
 - The typical-size window adapts to the signal. During long stretches of very shallow breathing, the threshold drops with it, so small disturbances may be counted.
-- Polarity: the detector counts **maxima**. If a sensor produces breaths as dips, the signal would need inverting (not implemented; would be a simple checkbox).
+- Polarity: the detector counts **maxima**. If a sensor produces breaths as dips, the signal would need inverting (not implemented, [#8](https://github.com/jonasprobst/rel-breathanalyser/issues/8)).
